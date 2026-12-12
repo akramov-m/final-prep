@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { BaseButton, BaseCard, BaseRing, BaseSegmented, BaseStat } from '@/components/base'
+import { BaseButton, BaseCard, BaseProgress, BaseRing, BaseSegmented, BaseStat } from '@/components/base'
 import { formatDuration } from '@/utils/array'
 import QuestionCard from './QuestionCard.vue'
 import { isCorrect, type QuizResult } from './types'
@@ -19,6 +19,11 @@ const verdict = computed(() => {
 })
 
 const wrongCount = computed(() => props.result.total - props.result.correct)
+const points = computed(() => {
+  const parts = props.result.parts
+  if (!parts) return undefined
+  return { got: parts.reduce((n, p) => n + p.points, 0), max: parts.reduce((n, p) => n + p.maxPoints, 0) }
+})
 const reviewed = computed(() =>
   props.result.items
     .map((item, i) => ({ item, answer: props.result.answers[i], i }))
@@ -30,7 +35,10 @@ const reviewed = computed(() =>
   <div class="result">
     <BaseCard padding="lg" class="result__summary">
       <BaseRing :value="result.score" :size="120" :thickness="10" :color="verdict.color">
-        <span class="result__score">{{ result.score }}%</span>
+        <span class="result__score">
+          <template v-if="points">{{ points.got }}<small>/{{ points.max }}</small></template>
+          <template v-else>{{ result.score }}%</template>
+        </span>
       </BaseRing>
       <div class="result__text">
         <h2>{{ verdict.title }}</h2>
@@ -47,6 +55,17 @@ const reviewed = computed(() =>
         </div>
       </div>
     </BaseCard>
+
+    <div v-if="result.parts" class="result__parts">
+      <BaseCard v-for="p in result.parts" :key="p.part.id" class="part-score">
+        <div class="part-score__head">
+          <span class="part-score__title">{{ p.part.title }}</span>
+          <span class="part-score__pts">{{ p.points }} / {{ p.maxPoints }} pts</span>
+        </div>
+        <BaseProgress :value="p.correct" :max="p.total" tone="auto" size="sm" />
+        <div class="part-score__meta">{{ p.correct }} of {{ p.total }} correct · {{ Math.round((p.correct / p.total) * 100) }}%</div>
+      </BaseCard>
+    </div>
 
     <div class="result__review-header">
       <h3>Review answers</h3>
@@ -68,6 +87,7 @@ const reviewed = computed(() =>
           :index="r.i"
           :total="result.total"
           :topic-title="r.item.topicTitle"
+          :part-title="r.item.part?.title"
         />
       </BaseCard>
       <p v-if="!reviewed.length" class="muted result__none">No mistakes — perfect score! 🎉</p>
@@ -104,6 +124,39 @@ const reviewed = computed(() =>
   gap: var(--space-2);
   margin-top: var(--space-6);
 }
+.result__score small {
+  font-size: var(--text-md);
+  color: var(--text-muted);
+}
+.result__parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.part-score__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.part-score__title {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.part-score__pts {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+.part-score__meta {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
 .result__review-header {
   display: flex;
   align-items: center;
@@ -126,6 +179,11 @@ const reviewed = computed(() =>
   .result__stats,
   .result__actions {
     justify-content: center;
+  }
+  .result__review-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
   }
 }
 </style>

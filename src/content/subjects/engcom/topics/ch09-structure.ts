@@ -544,6 +544,206 @@ export default {
       answer: true,
       explanation: 'In persuasive speeches the call for action urges listeners to take the first step and should make compliance easy.',
       difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f1',
+      type: 'fill',
+      question: 'The principle of good form calling for a limited number of main points that are short and direct is ____.',
+      answer: ['simplicity'],
+      explanation: 'Simplicity means few main points (rarely more than three in a short speech), repeated for emphasis and phrased simply.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f2',
+      type: 'fill',
+      question: 'The principle of good form called ____ means that the introduction, body and conclusion each receive their proper share of the time allotted for the speech.',
+      answer: ['balance'],
+      explanation: 'Balance: the body is the longest part, and the introduction and conclusion are roughly equal (together about one minute of a five-minute speech).',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f3',
+      type: 'fill',
+      question: 'The principle of good form requiring a consistent pattern of development from the beginning to the end of a speech is ____.',
+      answer: ['order'],
+      explanation: 'Order means introducing the subject and purpose, developing the main ideas, then summarizing and reflecting; the body is designed first.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f4',
+      type: 'fill',
+      question: 'Short classroom speeches should rarely have more than three ____, the most prominent ideas that fulfill the speaker\'s specific purpose.',
+      answer: ['main points', 'main point', 'main ideas'],
+      explanation: 'Main points are the most important ideas of the message; because each must be developed with supporting material, short speeches rarely have more than three.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f5',
+      type: 'fill',
+      question: 'A(n) ____ lists the main sources of information for a speech together with the major ideas from each, helping the speaker spot repeated themes.',
+      answer: ['research overview'],
+      explanation: 'The research overview (Figure 9.2) reveals the repeated themes from which main points are drawn.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f6',
+      type: 'fill',
+      question: 'When listeners already accept that a problem exists, a speaker may use ____ emphasis, spending the most time on the last main point (the solution).',
+      answer: ['ascending'],
+      explanation: 'Ascending emphasis builds toward the final point; descending emphasis puts the most important point first; equal emphasis treats points equally.',
+      difficulty: 'hard'
+    },
+    {
+      id: 'ch09-structure-f7',
+      type: 'fill',
+      question: 'A(n) ____ design arranges main points by natural or customary divisions and is useful for presenting large amounts of information.',
+      answer: ['categorical'],
+      explanation: 'Categorical designs organize material into natural divisions, e.g., "three causes of global warming".',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f8',
+      type: 'fill',
+      question: 'A(n) ____ design shows the similarities and differences between two subjects, such as the San Andreas and New Madrid fault zones.',
+      answer: ['comparative'],
+      explanation: 'Comparative designs juxtapose two ideas so that their similarities and differences are obvious; useful when the topic is new or difficult.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f9',
+      type: 'fill',
+      question: 'A(n) ____ design arranges points as they occur in physical space, taking listeners on an orderly imaginary tour.',
+      answer: ['spatial'],
+      explanation: 'Spatial designs provide a verbal map, such as a tour of the library.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f10',
+      type: 'fill',
+      question: 'Most how-to speeches use a(n) ____ design, which explains the steps of a process in their order of occurrence.',
+      answer: ['sequential'],
+      explanation: 'Sequential designs present the steps of a process (e.g., making origami cranes); do not confuse them with chronological designs.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f11',
+      type: 'fill',
+      question: 'A(n) ____ design arranges events in the order in which they occurred in time, providing historical perspective.',
+      answer: ['chronological'],
+      explanation: 'Chronological designs trace developments over time (e.g., the history of Social Security); history should illuminate the topic, not become a history lesson.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f12',
+      type: 'fill',
+      question: 'A(n) ____ design presents the causes and/or effects of a situation and is often used to forecast the future.',
+      answer: ['causation', 'causal', 'cause-effect', 'cause and effect', 'cause-and-effect'],
+      explanation: 'Causation designs move cause-to-effect or effect-to-cause (e.g., a campus budget shortfall leading to larger classes and higher tuition).',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f13',
+      type: 'fill',
+      question: 'A(n) ____ design first shows that a situation needs correcting and then offers a remedy that works and is practical.',
+      answer: ['problem-solution', 'problem solution', 'problem and solution'],
+      explanation: 'The problem-solution design discusses a problem and then offers a solution; the motivated sequence is its five-step extension.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f14',
+      type: 'fill',
+      question: 'The ____ is a five-step extension of the problem-solution design: attention, need, satisfaction, visualization and action.',
+      answer: ['motivated sequence', 'Monroe\'s motivated sequence'],
+      explanation: 'The motivated sequence calls attention to a situation, demonstrates a need, explains how it can be satisfied, visualizes results, and calls for action.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f15',
+      type: 'fill',
+      question: 'A(n) ____ design persuades by repudiating opposing arguments, identifying weaknesses in their reasoning and evidence.',
+      answer: ['refutative'],
+      explanation: 'The refutative design is useful when you must discredit the opposition before your own position can be accepted.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f16',
+      type: 'fill',
+      question: 'A(n) ____ design follows a dramatic rather than linear-logical pattern, with a prologue, plot and epilogue.',
+      answer: ['narrative'],
+      explanation: 'The narrative design follows the form of a story; it is an indirect way of informing or persuading, common in introductory and ceremonial speeches.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f17',
+      type: 'fill',
+      question: 'In a narrative design, the ____ establishes the context and setting, foreshadows the meaning and introduces the main characters.',
+      answer: ['prologue'],
+      explanation: 'The prologue opens the story; the plot unfolds in scenes building to a climax; the epilogue draws the lesson.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f18',
+      type: 'fill',
+      question: 'In a narrative design, the ____ reflects on the meaning of the story by drawing a lesson from it.',
+      answer: ['epilogue'],
+      explanation: 'The epilogue ends a narrative design by drawing the lesson for the audience.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f19',
+      type: 'fill',
+      question: '____ are verbal and nonverbal connecting elements that signal you have finished one point and are moving to the next.',
+      answer: ['transitions', 'transition'],
+      explanation: 'Transitions connect main points and tie the body to the introduction and conclusion, acting as signposts (e.g., "For my next point...", or a pause with a change in inflection).',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f20',
+      type: 'fill',
+      question: 'A(n) ____ reminds listeners of major points already presented before the speaker moves on to new ideas; it is especially useful in causation and problem-solution speeches.',
+      answer: ['internal summary'],
+      explanation: 'An internal summary is a transition within the body, e.g., "So now we see what the problem is... Let me tell you about a plan...".',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f21',
+      type: 'fill',
+      question: 'A(n) ____ is a question with a self-evident answer, or one that provokes curiosity that the speech then satisfies.',
+      answer: ['rhetorical question', 'rhetorical'],
+      explanation: 'Rhetorical questions can solicit audience participation in the introduction and give listeners something to think about in the conclusion.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f22',
+      type: 'fill',
+      question: 'The part of the introduction that identifies the main points to be developed and presents an overview of the speech is the ____.',
+      answer: ['preview'],
+      explanation: 'The preview answers the audience\'s question "What should I understand?"; in narrative speeches it may take the form of foreshadowing.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch09-structure-f23',
+      type: 'fill',
+      question: 'In the conclusion, the ____ should be the speaker\'s reinterpretation of the main ideas rather than simple repetition of them.',
+      answer: ['summary'],
+      explanation: 'The summary signals the end of the speech and reinterprets the main ideas (e.g., Josh Logan\'s "step outside into the greenhouse").',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f24',
+      type: 'fill',
+      question: 'Ending with a(n) ____, a brief, implied and often surprising comparison such as "Let\'s build cathedrals of success," reveals hidden truths memorably.',
+      answer: ['metaphor'],
+      explanation: 'A metaphor is a concentrated, implied comparison connecting elements of experience not usually related (the three stonemasons story).',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch09-structure-f25',
+      type: 'fill',
+      question: 'A conclusion that returns to the story or technique used in the introduction, creating a "bookend" sense of closure, is called a(n) ____ conclusion.',
+      answer: ['echo', 'echoing'],
+      explanation: 'Echoing the introduction brings the message full circle (e.g., "The Earl Washingtons out there are counting on you!").',
+      difficulty: 'medium'
     }
   ]
 } satisfies Topic

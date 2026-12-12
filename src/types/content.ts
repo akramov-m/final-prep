@@ -65,7 +65,40 @@ export interface TrueFalseQuestion extends QuestionBase {
   answer: boolean
 }
 
-export type Question = ChoiceQuestion | TrueFalseQuestion
+/**
+ * Fill-in-the-blank. The question is one sentence with exactly one blank written as "____".
+ * The blank should be a key term or concept from the lecture.
+ */
+export interface FillQuestion extends QuestionBase {
+  type: 'fill'
+  /** Accepted answers, canonical form first (e.g. ["ethnocentrism"], ["peer testimony", "peer"]). */
+  answer: string[]
+}
+
+export type Question = ChoiceQuestion | TrueFalseQuestion | FillQuestion
+export type QuestionType = Question['type']
+
+/** One part of an official exam, e.g. "20 true/false questions from lecture 7". */
+export interface ExamPart {
+  id: string
+  title: string
+  description: string
+  type: QuestionType
+  count: number
+  /** Points per question. */
+  points: number
+  /** Topics the questions are drawn from. */
+  topicIds: string[]
+}
+
+/** The professor's announced exam format. */
+export interface ExamFormat {
+  title: string
+  description: string
+  parts: ExamPart[]
+  /** Time limit in minutes, if announced. */
+  minutes?: number
+}
 
 export interface Topic {
   /** URL-safe id, unique inside the subject, e.g. "ch02-fear". */
@@ -101,5 +134,7 @@ export interface SubjectContent {
   icon: string
   instructor?: string
   source?: string
+  /** Official exam format, if announced. */
+  exam?: ExamFormat
   topics: Topic[]
 }

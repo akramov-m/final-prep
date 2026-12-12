@@ -108,4 +108,19 @@ const prefs = usePreferences()
   color: var(--text-faint);
   margin-bottom: 2px;
 }
+@media (max-width: 560px) {
+  .section + .section {
+    margin-top: var(--space-8);
+    padding-top: var(--space-8);
+  }
+  .section__heading {
+    font-size: var(--text-lg);
+  }
+  .section__body {
+    line-height: 1.7;
+  }
+  .section__points li {
+    padding: var(--space-3);
+  }
+}
 </style>

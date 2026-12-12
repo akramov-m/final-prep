@@ -95,6 +95,7 @@ function buildSubjects(): Subject[] {
         icon: meta?.icon ?? 'book',
         instructor: meta?.instructor,
         source: meta?.source,
+        exam: meta?.exam,
         folder: folder?.folder,
         topics,
         slides,

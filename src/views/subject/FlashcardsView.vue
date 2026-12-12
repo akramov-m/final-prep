@@ -118,7 +118,7 @@ function termCount(t: { keyTerms: unknown[] }) {
           <BaseButton size="lg" variant="primary" icon="check" @click="mark('known')">I know it</BaseButton>
           <BaseButton square variant="ghost" icon="chevron-right" aria-label="Next" @click="go(1)" />
         </div>
-        <p class="study__hint">
+        <p class="study__hint kbd-hint">
           <BaseKbd>Space</BaseKbd> flip · <BaseKbd>1</BaseKbd> still learning · <BaseKbd>2</BaseKbd> know it · <BaseKbd>←</BaseKbd><BaseKbd>→</BaseKbd> navigate
         </p>
       </template>
@@ -182,5 +182,20 @@ function termCount(t: { keyTerms: unknown[] }) {
   margin-top: var(--space-4);
   font-size: var(--text-xs);
   color: var(--text-faint);
+}
+@media (max-width: 560px) {
+  .controls {
+    margin-bottom: var(--space-5);
+  }
+  .study__actions {
+    gap: var(--space-2);
+  }
+  .study__actions > :not(.btn--square) {
+    flex: 1;
+    padding: 0 var(--space-3);
+  }
+  .study__actions .btn--square {
+    display: none;
+  }
 }
 </style>

@@ -1,4 +1,5 @@
 import type { RouteLocationRaw } from 'vue-router'
+import { plainText } from '@/utils/text'
 import { subjects } from './registry'
 
 export type SearchKind = 'subject' | 'topic' | 'section' | 'term' | 'framework' | 'slide'
@@ -36,7 +37,7 @@ function build(): SearchEntry[] {
       entries.push({
         kind: 'topic',
         title: topic.title,
-        subtitle: topic.summary,
+        subtitle: plainText(topic.summary),
         haystack: `${topic.title} ${topic.summary}`.toLowerCase(),
         to: topicRoute,
       })
@@ -55,7 +56,7 @@ function build(): SearchEntry[] {
         entries.push({
           kind: 'term',
           title: term.term,
-          subtitle: term.definition,
+          subtitle: plainText(term.definition),
           haystack: `${term.term} ${term.definition}`.toLowerCase(),
           to: { ...topicRoute, query: { tab: 'terms' } },
         })

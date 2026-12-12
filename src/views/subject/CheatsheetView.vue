@@ -63,6 +63,7 @@ function num(order: number) {
 <style scoped>
 .cheatsheet__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
 }
@@ -103,7 +104,7 @@ function num(order: number) {
 .block__terms {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   gap: 0 var(--space-6);
 }
 .block__term {
@@ -131,6 +132,15 @@ function num(order: number) {
 @media print {
   .block__models {
     columns: 2;
+  }
+}
+@media (max-width: 560px) {
+  .block__term {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .block__title {
+    font-size: var(--text-md);
   }
 }
 </style>

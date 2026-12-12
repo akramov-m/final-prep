@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { BaseBadge, BaseCard, BaseIcon, BaseProgress } from '@/components/base'
 import { useProgress } from '@/composables/useProgress'
 import type { Topic } from '@/types/content'
+import { plainText } from '@/utils/text'
 
 const props = defineProps<{ topic: Topic; subjectId: string }>()
 const progress = useProgress()
@@ -21,7 +22,7 @@ const number = computed(() => (Number.isInteger(props.topic.order) ? String(prop
       <BaseBadge v-else-if="quiz" tone="accent" size="sm">Quiz {{ quiz.best }}%</BaseBadge>
     </div>
     <h3 class="topic-card__title">{{ topic.title }}</h3>
-    <p class="topic-card__summary">{{ topic.summary }}</p>
+    <p class="topic-card__summary">{{ plainText(topic.summary) }}</p>
 
     <div class="topic-card__meta">
       <span v-if="topic.minutes"><BaseIcon name="clock" :size="13" /> {{ topic.minutes }} min</span>

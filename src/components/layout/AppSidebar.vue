@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, toRef } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { BaseIcon, BaseRing } from '@/components/base'
 import { useProgress } from '@/composables/useProgress'
+import { useSubjectNav } from '@/composables/useSubjectNav'
 import type { Subject } from '@/types/subject'
 import AppLogo from './AppLogo.vue'
 
@@ -15,16 +16,7 @@ const progress = useProgress()
 const mastery = computed(() => progress.subjectMastery(props.subject))
 const params = computed(() => ({ subjectId: props.subject.id }))
 
-const nav = computed(() => {
-  const items = [
-    { name: 'subject', label: 'Overview', icon: 'grid' },
-    { name: 'practice', label: 'Practice exam', icon: 'target' },
-    { name: 'flashcards', label: 'Flashcards', icon: 'cards' },
-    { name: 'cheatsheet', label: 'Cheat sheet', icon: 'zap' },
-    { name: 'slides', label: 'Slides', icon: 'slides' },
-  ]
-  return props.subject.hasContent ? items : items.filter((i) => i.name === 'subject' || i.name === 'slides')
-})
+const nav = useSubjectNav(toRef(props, 'subject'))
 
 function topicNumber(order: number) {
   return Number.isInteger(order) ? String(order) : order.toFixed(1)
@@ -39,7 +31,7 @@ function topicNumber(order: number) {
 
     <RouterLink :to="{ name: 'subject', params }" class="sidebar__subject" @click="emit('navigate')">
       <BaseRing :value="mastery" :size="44" :thickness="4">
-        <span class="sidebar__ring-label">{{ mastery }}</span>
+        <span class="sidebar__ring-label">{{ mastery }}%</span>
       </BaseRing>
       <div class="sidebar__subject-text">
         <div class="sidebar__subject-title">{{ subject.title }}</div>
@@ -117,7 +109,8 @@ function topicNumber(order: number) {
   border: 1px solid var(--accent-border);
 }
 .sidebar__ring-label {
-  font-size: var(--text-xs);
+  font-size: 0.625rem;
+  letter-spacing: -0.02em;
 }
 .sidebar__subject-title {
   font-weight: 700;

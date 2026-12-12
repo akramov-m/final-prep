@@ -88,4 +88,17 @@ const model = defineModel<string>({ required: true })
   background: var(--accent-soft);
   color: var(--accent-strong);
 }
+@media (max-width: 560px) {
+  .tabs {
+    margin: 0 calc(var(--space-4) * -1);
+    padding: 0 var(--space-2);
+    mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 24px), transparent);
+  }
+  .tab {
+    padding: var(--space-3) var(--space-2);
+  }
+  .tab__count {
+    display: none;
+  }
+}
 </style>

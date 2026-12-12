@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import { BaseButton } from '@/components/base'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
+import MobileTabBar from '@/components/layout/MobileTabBar.vue'
 import SearchTrigger from '@/components/layout/SearchTrigger.vue'
 import ThemeToggle from '@/components/layout/ThemeToggle.vue'
 import { useCurrentSubject } from '@/composables/useCurrentSubject'
@@ -36,9 +37,9 @@ watch(() => route.fullPath, () => (drawerOpen.value = false))
       <header class="topbar no-print">
         <BaseButton class="topbar__menu" variant="ghost" square icon="menu" aria-label="Open menu" @click="drawerOpen = true" />
         <div class="topbar__crumbs">
-          <span class="topbar__subject">{{ subject.shortTitle ?? subject.title }}</span>
+          <span class="topbar__subject" :class="{ 'topbar__subject--hide': crumb }">{{ subject.shortTitle ?? subject.title }}</span>
           <template v-if="crumb">
-            <span class="topbar__sep">/</span>
+            <span class="topbar__sep" :class="{ 'topbar__subject--hide': crumb }">/</span>
             <span class="topbar__page">{{ crumb }}</span>
           </template>
         </div>
@@ -56,6 +57,8 @@ watch(() => route.fullPath, () => (drawerOpen.value = false))
         </RouterView>
       </main>
     </div>
+
+    <MobileTabBar :subject="subject" />
   </div>
 </template>
 
@@ -151,10 +154,26 @@ watch(() => route.fullPath, () => (drawerOpen.value = false))
     background: rgb(0 0 0 / 0.4);
   }
   .topbar {
-    padding: 0 var(--space-3);
+    padding: 0 var(--space-2) 0 var(--space-1);
+    gap: var(--space-1);
   }
   .topbar__menu {
     display: inline-flex;
+  }
+  .topbar__actions {
+    gap: 2px;
+  }
+  .shell__content {
+    padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar__subject--hide {
+    display: none;
+  }
+  .topbar__page {
+    font-size: var(--text-md);
   }
 }
 

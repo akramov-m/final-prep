@@ -4,7 +4,7 @@ import { BaseButton, BaseCard, BaseIcon, BaseKbd, BaseProgress } from '@/compone
 import { isTyping } from '@/composables/useCommandPalette'
 import { formatDuration } from '@/utils/array'
 import QuestionCard from './QuestionCard.vue'
-import { isCorrect, type Answer, type QuizItem, type QuizResult } from './types'
+import { buildResult, isAnswered, isCorrect, type Answer, type QuizItem, type QuizResult } from './types'
 
 /**
  * Runs a list of questions.
@@ -31,14 +31,32 @@ let timer: number | undefined
 
 const item = computed(() => props.items[current.value]!)
 const isLast = computed(() => current.value === props.items.length - 1)
-const answeredCount = computed(() => answers.value.filter((a) => a !== undefined).length)
+const answeredCount = computed(() => answers.value.filter(isAnswered).length)
+const currentAnswered = computed(() => isAnswered(answers.value[current.value]))
+
+/** Index ranges of each exam part, for the navigator. */
+const partGroups = computed(() => {
+  const groups: { title: string; indexes: number[] }[] = []
+  props.items.forEach((it, i) => {
+    const title = it.part?.title ?? ''
+    const last = groups[groups.length - 1]
+    if (last && last.title === title) last.indexes.push(i)
+    else groups.push({ title, indexes: [i] })
+  })
+  return groups
+})
 const remaining = computed(() => (props.timeLimit ? Math.max(0, props.timeLimit - elapsed.value) : undefined))
 const liveCorrect = computed(() => props.items.filter((it, i) => revealed.value[i] && isCorrect(it.question, answers.value[i])).length)
 
 function answer(value: Answer) {
   if (revealed.value[current.value]) return
   answers.value[current.value] = value
-  if (props.mode === 'practice') revealed.value[current.value] = true
+  if (props.mode === 'practice' && isAnswered(value)) revealed.value[current.value] = true
+}
+
+/** Enter inside a fill-in input: in exam mode move on. */
+function onEnter() {
+  if (props.mode === 'exam') next()
 }
 
 function next() {
@@ -52,15 +70,7 @@ function prev() {
 
 function finish() {
   window.clearInterval(timer)
-  const correct = props.items.filter((it, i) => isCorrect(it.question, answers.value[i])).length
-  emit('finish', {
-    items: props.items,
-    answers: [...answers.value],
-    correct,
-    total: props.items.length,
-    score: Math.round((correct / props.items.length) * 100),
-    seconds: elapsed.value,
-  })
+  emit('finish', buildResult(props.items, answers.value, elapsed.value))
 }
 
 function onKey(e: KeyboardEvent) {
@@ -73,7 +83,7 @@ function onKey(e: KeyboardEvent) {
   } else if (q.type === 'tf' && (key === 't' || key === 'f')) {
     answer(key === 't')
   } else if (key === 'enter' || key === 'arrowright') {
-    if (answers.value[current.value] !== undefined || props.mode === 'exam') next()
+    if (currentAnswered.value || props.mode === 'exam') next()
   } else if (key === 'arrowleft') {
     prev()
   }
@@ -118,23 +128,27 @@ onBeforeUnmount(() => {
           :index="current"
           :total="items.length"
           :topic-title="showTopic ? item.topicTitle : undefined"
+          :part-title="item.part?.title"
+          :commit="mode === 'exam' ? 'input' : 'submit'"
           @answer="answer"
+          @enter="onEnter"
         />
       </Transition>
     </BaseCard>
 
     <div class="runner__nav">
       <BaseButton variant="ghost" icon="arrow-left" :disabled="current === 0" @click="prev">Previous</BaseButton>
-      <span class="runner__hint">
+      <span class="runner__hint kbd-hint">
         <template v-if="item.question.type === 'mcq'"><BaseKbd>A</BaseKbd>–<BaseKbd>D</BaseKbd> answer</template>
-        <template v-else><BaseKbd>T</BaseKbd> / <BaseKbd>F</BaseKbd> answer</template>
+        <template v-else-if="item.question.type === 'tf'"><BaseKbd>T</BaseKbd> / <BaseKbd>F</BaseKbd> answer</template>
+        <template v-else>type the answer</template>
         · <BaseKbd>↵</BaseKbd> next
       </span>
       <BaseButton
         v-if="!isLast"
         variant="primary"
         icon-right="arrow-right"
-        :disabled="mode === 'practice' && answers[current] === undefined"
+        :disabled="mode === 'practice' && !currentAnswered"
         @click="next"
       >
         Next
@@ -144,18 +158,23 @@ onBeforeUnmount(() => {
       </BaseButton>
     </div>
 
-    <div v-if="mode === 'exam'" class="runner__dots">
-      <button
-        v-for="(_, i) in items"
-        :key="i"
-        type="button"
-        class="dot"
-        :class="{ 'dot--done': answers[i] !== undefined, 'dot--current': i === current }"
-        :aria-label="`Go to question ${i + 1}`"
-        @click="current = i"
-      >
-        {{ i + 1 }}
-      </button>
+    <div v-if="mode === 'exam'" class="runner__nav-grid">
+      <div v-for="group in partGroups" :key="group.title" class="runner__group">
+        <div v-if="group.title" class="runner__group-title">{{ group.title }}</div>
+        <div class="runner__dots">
+          <button
+            v-for="i in group.indexes"
+            :key="i"
+            type="button"
+            class="dot"
+            :class="{ 'dot--done': isAnswered(answers[i]), 'dot--current': i === current }"
+            :aria-label="`Go to question ${i + 1}`"
+            @click="current = i"
+          >
+            {{ i + 1 }}
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -213,11 +232,24 @@ onBeforeUnmount(() => {
   font-size: var(--text-xs);
   color: var(--text-faint);
 }
+.runner__nav-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.runner__group-title {
+  margin-bottom: var(--space-2);
+  text-align: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
 .runner__dots {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: var(--space-6);
   justify-content: center;
 }
 .dot {
@@ -242,6 +274,15 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 640px) {
   .runner__hint {
+    display: none;
+  }
+  .runner__status {
+    gap: var(--space-3);
+  }
+  .runner__nav > * {
+    flex: 1;
+  }
+  .runner__nav > span {
     display: none;
   }
 }

@@ -3,7 +3,8 @@ import { computed } from 'vue'
 import { BaseBadge, BaseIcon } from '@/components/base'
 import RichText from '@/components/study/RichText.vue'
 import type { Question } from '@/types/content'
-import { isCorrect, type Answer } from './types'
+import FillAnswer from './FillAnswer.vue'
+import { isAnswered, isCorrect, QUESTION_TYPE_LABEL, type Answer } from './types'
 
 const props = withDefaults(
   defineProps<{
@@ -11,24 +12,30 @@ const props = withDefaults(
     answer?: Answer
     /** Show correctness + explanation. */
     revealed?: boolean
+    /** Fill-in: send each keystroke (exam) or only on submit (practice). */
+    commit?: 'submit' | 'input'
     topicTitle?: string
     index?: number
     total?: number
+    partTitle?: string
   }>(),
-  { revealed: false },
+  { revealed: false, commit: 'submit' },
 )
-const emit = defineEmits<{ answer: [value: Answer] }>()
+const emit = defineEmits<{ answer: [value: Answer]; enter: [] }>()
 
-const options = computed<{ value: Answer; label: string }[]>(() =>
-  props.question.type === 'mcq'
-    ? props.question.options.map((label, i) => ({ value: i, label }))
-    : [
-        { value: true, label: 'True' },
-        { value: false, label: 'False' },
-      ],
-)
+const options = computed<{ value: Answer; label: string }[]>(() => {
+  const q = props.question
+  if (q.type === 'mcq') return q.options.map((label, i) => ({ value: i, label }))
+  if (q.type === 'tf')
+    return [
+      { value: true, label: 'True' },
+      { value: false, label: 'False' },
+    ]
+  return []
+})
 
 const correct = computed(() => isCorrect(props.question, props.answer))
+const answered = computed(() => isAnswered(props.answer))
 
 function state(value: Answer): 'correct' | 'wrong' | 'selected' | 'idle' {
   if (props.revealed) {
@@ -46,37 +53,50 @@ const LETTERS = 'ABCDEFGH'
   <div class="question">
     <div class="question__meta">
       <span v-if="index !== undefined && total" class="question__count">Question {{ index + 1 }} of {{ total }}</span>
-      <BaseBadge v-if="question.type === 'tf'" size="sm">True / False</BaseBadge>
+      <BaseBadge v-if="partTitle" size="sm" tone="accent">{{ partTitle }}</BaseBadge>
+      <BaseBadge v-if="question.type !== 'mcq'" size="sm">{{ QUESTION_TYPE_LABEL[question.type] }}</BaseBadge>
       <BaseBadge v-if="question.difficulty === 'hard'" size="sm" tone="danger">Hard</BaseBadge>
       <span v-if="topicTitle" class="question__topic">{{ topicTitle }}</span>
     </div>
 
-    <h3 class="question__text"><RichText :text="question.question" inline /></h3>
+    <FillAnswer
+      v-if="question.type === 'fill'"
+      :question="question"
+      :answer="typeof answer === 'string' ? answer : undefined"
+      :revealed="revealed"
+      :commit="commit"
+      @answer="emit('answer', $event)"
+      @enter="emit('enter')"
+    />
 
-    <div class="question__options" :class="{ 'question__options--tf': question.type === 'tf' }">
-      <button
-        v-for="(opt, i) in options"
-        :key="String(opt.value)"
-        type="button"
-        class="option"
-        :class="`option--${state(opt.value)}`"
-        :disabled="revealed"
-        @click="emit('answer', opt.value)"
-      >
-        <span class="option__key">
-          <BaseIcon v-if="state(opt.value) === 'correct'" name="check" :size="14" :stroke-width="3" />
-          <BaseIcon v-else-if="state(opt.value) === 'wrong'" name="x" :size="14" :stroke-width="3" />
-          <template v-else>{{ question.type === 'mcq' ? LETTERS[i] : opt.label[0] }}</template>
-        </span>
-        <span class="option__label">{{ opt.label }}</span>
-      </button>
-    </div>
+    <template v-else>
+      <h3 class="question__text"><RichText :text="question.question" inline /></h3>
+
+      <div class="question__options" :class="{ 'question__options--tf': question.type === 'tf' }">
+        <button
+          v-for="(opt, i) in options"
+          :key="String(opt.value)"
+          type="button"
+          class="option"
+          :class="`option--${state(opt.value)}`"
+          :disabled="revealed"
+          @click="emit('answer', opt.value)"
+        >
+          <span class="option__key">
+            <BaseIcon v-if="state(opt.value) === 'correct'" name="check" :size="14" :stroke-width="3" />
+            <BaseIcon v-else-if="state(opt.value) === 'wrong'" name="x" :size="14" :stroke-width="3" />
+            <template v-else>{{ question.type === 'mcq' ? LETTERS[i] : opt.label[0] }}</template>
+          </span>
+          <span class="option__label">{{ opt.label }}</span>
+        </button>
+      </div>
+    </template>
 
     <Transition name="fade">
       <div v-if="revealed" class="explanation" :class="correct ? 'explanation--ok' : 'explanation--bad'">
         <div class="explanation__title">
-          <BaseIcon :name="correct ? 'check-circle' : answer === undefined ? 'help-circle' : 'x-circle'" :size="17" />
-          {{ correct ? 'Correct!' : answer === undefined ? 'Not answered' : 'Not quite' }}
+          <BaseIcon :name="correct ? 'check-circle' : answered ? 'x-circle' : 'help-circle'" :size="17" />
+          {{ correct ? 'Correct!' : answered ? 'Not quite' : 'Not answered' }}
         </div>
         <RichText :text="question.explanation" />
       </div>
@@ -218,6 +238,17 @@ const LETTERS = 'ABCDEFGH'
   }
   .question__text {
     font-size: var(--text-lg);
+  }
+  .question__options {
+    margin-top: var(--space-5);
+  }
+  .option {
+    font-size: var(--text-sm);
+    padding: var(--space-3);
+  }
+  .question__topic {
+    margin-left: 0;
+    width: 100%;
   }
 }
 </style>

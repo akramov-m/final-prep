@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { BaseBadge, BaseCard, BaseIcon, BaseProgress } from '@/components/base'
 import { useProgress } from '@/composables/useProgress'
 import type { Subject } from '@/types/subject'
+import { plainText } from '@/utils/text'
 
 const props = defineProps<{ subject: Subject }>()
 const progress = useProgress()
@@ -29,7 +30,7 @@ const stats = computed(() => {
     <div class="subject-card__body">
       <div class="subject-card__eyebrow">{{ subject.shortTitle ?? subject.id }}</div>
       <h3 class="subject-card__title">{{ subject.title }}</h3>
-      <p class="subject-card__desc">{{ subject.description }}</p>
+      <p class="subject-card__desc">{{ plainText(subject.description) }}</p>
 
       <ul class="subject-card__stats">
         <li v-for="s in stats" :key="s.label">

@@ -169,7 +169,7 @@ const features = [
 }
 .subjects__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: var(--space-5);
 }
 
@@ -223,6 +223,17 @@ const features = [
   }
   .hero__stats {
     gap: var(--space-5);
+  }
+  .hero__subtitle {
+    font-size: var(--text-md);
+  }
+  .features {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5) var(--space-4);
+    margin-top: var(--space-10);
+  }
+  .home__nav {
+    height: 64px;
   }
 }
 </style>

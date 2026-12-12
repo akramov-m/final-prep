@@ -594,6 +594,246 @@ export default {
       answer: true,
       explanation: 'The chapter advises always supporting each main point with the most important relevant facts and statistics, adding testimony, definitions, explanations and descriptions for clarity, and at least one example or narrative.',
       difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f1',
+      type: 'fill',
+      question: 'Statements that can be verified by independent observers are called ____.',
+      answer: ['facts', 'fact'],
+      explanation: 'Facts are information that can be verified by observation or expert testimony; they do not depend on the experience of a single person.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f2',
+      type: 'fill',
+      question: 'Numerical facts that describe the size of something, make predictions, illustrate trends or show relationships are called ____.',
+      answer: ['statistics', 'statistic'],
+      explanation: 'Statistics are numerical facts; together with facts they are the most objective form of supporting material.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f3',
+      type: 'fill',
+      question: 'Deliberately false, fragmented, irrelevant or superficial information supplied by "authorities" to influence policies or opinions is called ____.',
+      answer: ['disinformation'],
+      explanation: 'Speakers should separate information from misinformation and disinformation, which is deliberately misleading information designed to influence policies or opinions.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f4',
+      type: 'fill',
+      question: 'A ____ translates an unfamiliar or technical term into words listeners can understand and should be given the first time the term is used.',
+      answer: ['definition'],
+      explanation: 'A definition translates unfamiliar words into understandable terms (e.g., Ashlie McMillan restating genetic testing in her own words).',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f5',
+      type: 'fill',
+      question: 'Longer and more detailed than a definition, a(n) ____ clarifies a topic or demonstrates how a process works.',
+      answer: ['explanation'],
+      explanation: 'An explanation (like John Smith describing how GM\'s OnStar system works) clarifies a topic or process and should be offered early in the speech.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f6',
+      type: 'fill',
+      question: 'A ____ is a "word picture" that helps listeners visualize what you are talking about and establishes a mood.',
+      answer: ['description'],
+      explanation: 'Descriptions are word pictures (e.g., the understated description of the Wounded Knee monument); let listeners supply the emotional adjectives.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f7',
+      type: 'fill',
+      question: 'Citing the opinions or conclusions of other people or institutions to clarify, support or strengthen a point is called ____.',
+      answer: ['testimony'],
+      explanation: 'Testimony provides witnesses for your message, adds authenticity, or adds eloquent words; its three types are expert, lay and prestige.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f8',
+      type: 'fill',
+      question: '____ testimony comes from people qualified by training or experience to speak as authorities on a subject, allowing the speaker to borrow credibility.',
+      answer: ['expert'],
+      explanation: 'Expert testimony is especially important when the topic is innovative, unfamiliar, highly technical or controversial; it is the only type that can validate facts.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f9',
+      type: 'fill',
+      question: '____ testimony, in which sources speak against their apparent self-interest, is a highly credible form of support in persuasive speeches.',
+      answer: ['reluctant'],
+      explanation: 'Listeners give high marks for honesty to sources who speak against their own agendas, as when conservative Chief Justice Warren Burger criticized the gun-rights reading of the Second Amendment.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f10',
+      type: 'fill',
+      question: '____ testimony represents the wisdom of ordinary people with firsthand experience or strong feelings about a topic; it adds authenticity and compassion but cannot verify facts.',
+      answer: ['lay'],
+      explanation: 'Lay testimony (e.g., the cab driver in Bill Moyers\' speech) shows real-life consequences of issues but cannot establish objective validity.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f11',
+      type: 'fill',
+      question: '____ testimony cites someone who is highly regarded but not necessarily an expert on the topic, and is often used in ceremonial speeches.',
+      answer: ['prestige'],
+      explanation: 'Prestige testimony adds distinction by connecting the message to the esteemed person\'s ethos (e.g., Bush quoting Eisenhower at Normandy).',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f12',
+      type: 'fill',
+      question: 'Repeating the exact words of another person to support a point is called a(n) ____.',
+      answer: ['direct quotation', 'quotation', 'direct quote', 'quote'],
+      explanation: 'Direct quotations are useful when the material is brief, the exact wording is important, or the language is especially eloquent.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f13',
+      type: 'fill',
+      question: 'Summarizing in your own words something said or written by another person is called a(n) ____.',
+      answer: ['paraphrase', 'paraphrasing'],
+      explanation: 'A paraphrase restates testimony in your own words, especially when the original is too long; you must still cite who said it, their credentials and when.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f14',
+      type: 'fill',
+      question: 'Using a quotation in a way that changes or distorts the original speaker\'s meaning by leaving out parts of it is the unethical practice of quoting ____.',
+      answer: ['out of context'],
+      explanation: 'Quoting out of context twists testimony to fit your purpose, like the legislator who boasted of "special recognition" for being named one of the ten worst legislators.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f15',
+      type: 'fill',
+      question: 'A(n) ____ example mentions a specific instance to demonstrate a more general statement and is often used in a series, as in Bono\'s "One percent is..." passage.',
+      answer: ['brief'],
+      explanation: 'Brief examples are concise instances or allusions; a series of them can bring home a point.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f16',
+      type: 'fill',
+      question: 'A(n) ____ example contains more detail and allows the speaker to dwell on one illustration and build impressions.',
+      answer: ['extended'],
+      explanation: 'Extended examples (e.g., Jane Goodall on keeping her optimism after 9/11) let speakers develop their message as they develop the example.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f17',
+      type: 'fill',
+      question: 'A(n) ____ example is based on an actual event or the experiences of a real person, so it provides strong support because it really happened.',
+      answer: ['factual'],
+      explanation: 'Factual examples (e.g., Earl Washington, wrongly sentenced to death) authenticate the speaker\'s point; use them whenever possible.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f18',
+      type: 'fill',
+      question: 'A(n) ____ example is a composite of actual people, situations or events created by the speaker; it must be plausible and the audience must be told it is not a single real case.',
+      answer: ['hypothetical'],
+      explanation: 'Hypothetical examples (e.g., "Madison Cartwright" and childhood obesity) represent reality; presenting them as factual is unethical.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f19',
+      type: 'fill',
+      question: 'Walter Fisher called humans storytelling animals (homo narrans); this helps explain why ____ are often remembered after facts and statistics have been forgotten.',
+      answer: ['narratives', 'narrative', 'stories', 'story'],
+      explanation: 'A narrative is a story used to illustrate some important truth; it involves listeners in creating meaning and bridges cultural differences.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f20',
+      type: 'fill',
+      question: 'A(n) ____ narrative is a story inserted within a speech to illustrate the speaker\'s point.',
+      answer: ['embedded'],
+      explanation: 'Embedded narratives are part of the overall structure of a speech (e.g., Doug Flutie\'s daughter asking "Who\'s the guy with Mia?"); they can introduce, add humor or conclude.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f21',
+      type: 'fill',
+      question: 'A(n) ____ narrative invites listeners to imagine themselves enacting the story, often beginning with "Picture yourself..." or "Imagine that...".',
+      answer: ['vicarious experience', 'vicarious', 'vicarious-experience'],
+      explanation: 'A vicarious experience narrative maximizes involvement by drawing listeners into the action (e.g., the tuition-cut speech).',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f22',
+      type: 'fill',
+      question: 'In a(n) ____ narrative, the entire speech is told as a story: it does not support the speech, it is the speech.',
+      answer: ['master'],
+      explanation: 'A master narrative is a form of speaking in which the whole speech becomes a story that reveals some important truth.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f23',
+      type: 'fill',
+      question: 'Narrative ____ is the test of whether a story flows well and fits together smoothly.',
+      answer: ['coherence'],
+      explanation: 'When evaluating narratives, check narrative coherence (it flows and hangs together) and narrative fidelity (it seems true to life).',
+      difficulty: 'hard'
+    },
+    {
+      id: 'ch08-supporting-f24',
+      type: 'fill',
+      question: 'Narrative ____ is the test of whether a story seems true to life and makes sense.',
+      answer: ['fidelity'],
+      explanation: 'Narrative fidelity concerns whether a story rings true; narrative coherence concerns whether it flows well.',
+      difficulty: 'hard'
+    },
+    {
+      id: 'ch08-supporting-f25',
+      type: 'fill',
+      question: 'Pointing out similarities between an unfamiliar or controversial subject and something the audience already knows or accepts is the technique of ____.',
+      answer: ['comparison'],
+      explanation: 'Comparison gives context and significance (e.g., the salary comparator: $45,000 in Oklahoma City equals $79,000 in Los Angeles).',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f26',
+      type: 'fill',
+      question: 'The technique of ____ emphasizes differences, making material stand out like a red cross on a white background.',
+      answer: ['contrast'],
+      explanation: 'Contrast highlights differences, gaining attention through opposites (e.g., FEMA\'s response compared with Wal-Mart\'s after Katrina).',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch08-supporting-f27',
+      type: 'fill',
+      question: 'A(n) ____ combines comparison and contrast by pointing out similarities between things that are essentially dissimilar.',
+      answer: ['analogy'],
+      explanation: 'An analogy connects two otherwise dissimilar ideas or things; it can be literal (same realm) or figurative (different realms).',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f28',
+      type: 'fill',
+      question: 'Comparing football with soccer, two subjects from the same realm of experience, is an example of a(n) ____ analogy.',
+      answer: ['literal'],
+      explanation: 'A literal analogy compares subjects within the same field or realm of experience.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f29',
+      type: 'fill',
+      question: 'Comparing building a railroad trestle with building a speech, two subjects from different realms of experience, is an example of a(n) ____ analogy.',
+      answer: ['figurative'],
+      explanation: 'A figurative analogy compares things that belong to different fields or realms of experience.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch08-supporting-f30',
+      type: 'fill',
+      question: 'For expert and lay testimony "latest is best," but for prestige testimony the rule is often "the ____ the better."',
+      answer: ['older'],
+      explanation: 'You need not worry about the recency of prestige testimony because wisdom ages well.',
+      difficulty: 'hard'
     }
   ]
 } satisfies Topic

@@ -12,6 +12,8 @@ html {
 
 body {
   margin: 0;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
   min-height: 100vh;
   font-family: var(--font-sans);
   font-size: var(--text-md);
@@ -147,11 +149,27 @@ strong {
 }
 
 @media (max-width: 720px) {
+  :root {
+    --topbar-height: 56px;
+  }
   .page {
-    padding: var(--space-6) var(--space-4) var(--space-12);
+    padding: var(--space-5) var(--space-4) var(--space-10);
+  }
+  .page-header {
+    margin-bottom: var(--space-5);
   }
   .page-title {
-    font-size: var(--text-2xl);
+    font-size: 1.625rem;
+  }
+  .page-subtitle {
+    font-size: var(--text-sm);
+  }
+}
+
+/* Touch devices: keyboard hints are noise. */
+@media (hover: none) {
+  .kbd-hint {
+    display: none !important;
   }
 }
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BaseButton, BaseEmptyState } from '@/components/base'
+import { BaseButton, BaseEmptyState, BaseIcon } from '@/components/base'
 import type { SlideFile } from '@/types/subject'
 import { formatBytes } from '@/utils/array'
 
@@ -19,6 +19,12 @@ withDefaults(defineProps<{ slide?: SlideFile; height?: string }>(), { height: '7
       </div>
     </div>
 
+    <a v-if="slide.kind === 'pdf'" class="viewer__mobile" :href="slide.url" target="_blank" rel="noopener">
+      <span class="viewer__mobile-icon"><BaseIcon name="file" :size="28" /></span>
+      <strong>{{ slide.label }}</strong>
+      <span class="muted">Tap to open the PDF in full screen</span>
+      <span class="viewer__mobile-btn"><BaseIcon name="external" :size="16" /> Open slides</span>
+    </a>
     <iframe v-if="slide.kind === 'pdf'" :key="slide.url" class="viewer__frame" :src="`${slide.url}#view=FitH`" :style="{ height }" :title="slide.name" />
     <div v-else-if="slide.kind === 'image'" class="viewer__image">
       <img :src="slide.url" :alt="slide.label" />
@@ -79,5 +85,51 @@ withDefaults(defineProps<{ slide?: SlideFile; height?: string }>(), { height: '7
 .viewer__image img {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
+}
+.viewer__mobile {
+  display: none;
+}
+@media (max-width: 720px), (pointer: coarse) and (max-width: 1024px) {
+  .viewer__frame {
+    display: none;
+  }
+  .viewer__mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-10) var(--space-5);
+    text-align: center;
+    background: linear-gradient(180deg, var(--accent-softer), transparent);
+  }
+  .viewer__mobile-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-lg);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    margin-bottom: var(--space-2);
+  }
+  .viewer__mobile span.muted {
+    font-size: var(--text-sm);
+  }
+  .viewer__mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    height: 42px;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  .viewer__actions .btn__label {
+    display: none;
+  }
 }
 </style>

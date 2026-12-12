@@ -99,7 +99,7 @@ function topicRoute(id: string) {
         <BaseCard tone="accent" class="objectives">
           <h3><BaseIcon name="target" :size="17" /> After this lecture you should be able to</h3>
           <ul>
-            <li v-for="(o, i) in topic.objectives" :key="i"><BaseIcon name="check" :size="15" /> {{ o }}</li>
+            <li v-for="(o, i) in topic.objectives" :key="i"><BaseIcon name="check" :size="15" /> <RichText :text="o" inline /></li>
           </ul>
         </BaseCard>
 
@@ -351,9 +351,35 @@ function topicRoute(id: string) {
   }
 }
 @media (max-width: 560px) {
+  .topic__header {
+    margin-bottom: var(--space-4);
+  }
+  .topic__meta {
+    margin-top: var(--space-4);
+  }
   .topic__header-actions {
     margin-left: 0;
     width: 100%;
+    margin-top: var(--space-2);
+  }
+  .topic__header-actions > * {
+    width: 100%;
+  }
+  .topic__tabs {
+    margin-bottom: var(--space-5);
+  }
+  .objectives {
+    margin-bottom: var(--space-8);
+  }
+  .notes__finish {
+    flex-direction: column;
+  }
+  .terms-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .frameworks {
+    columns: 1;
   }
   .pager {
     grid-template-columns: 1fr;

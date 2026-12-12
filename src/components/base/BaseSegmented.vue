@@ -37,6 +37,7 @@ const model = defineModel<T>({ required: true })
   color: var(--text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all var(--duration) var(--ease);
 }
@@ -47,5 +48,11 @@ const model = defineModel<T>({ required: true })
   background: var(--bg-elevated);
   color: var(--text-strong);
   box-shadow: var(--shadow-sm);
+}
+@media (max-width: 380px) {
+  .segmented__item {
+    padding: 0 var(--space-2);
+    font-size: var(--text-xs);
+  }
 }
 </style>

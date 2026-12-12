@@ -12,7 +12,8 @@ const flipped = defineModel<boolean>('flipped', { default: false })
       <div class="flashcard__face flashcard__front">
         <span class="flashcard__tag">Term</span>
         <div class="flashcard__term">{{ term.term }}</div>
-        <span class="flashcard__hint">Click or press Space to reveal</span>
+        <span class="flashcard__hint flashcard__hint--pointer">Click or press Space to reveal</span>
+        <span class="flashcard__hint flashcard__hint--touch">Tap to reveal</span>
         <span v-if="topicTitle" class="flashcard__topic">{{ topicTitle }}</span>
       </div>
       <div class="flashcard__face flashcard__back">
@@ -112,5 +113,27 @@ const flipped = defineModel<boolean>('flipped', { default: false })
 }
 .flashcard__example strong {
   color: var(--accent-strong);
+}
+@media (max-width: 560px) {
+  .flashcard {
+    height: 300px;
+  }
+  .flashcard__face {
+    padding: var(--space-10) var(--space-5) var(--space-8);
+  }
+  .flashcard__def {
+    font-size: var(--text-md);
+  }
+}
+.flashcard__hint--touch {
+  display: none;
+}
+@media (hover: none) {
+  .flashcard__hint--pointer {
+    display: none;
+  }
+  .flashcard__hint--touch {
+    display: inline;
+  }
 }
 </style>

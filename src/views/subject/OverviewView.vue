@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { BaseButton, BaseCard, BaseEmptyState, BaseIcon, BaseRing, BaseStat } from '@/components/base'
+import ExamFormatCard from '@/components/quiz/ExamFormatCard.vue'
 import TopicCard from '@/components/study/TopicCard.vue'
 import { useCurrentSubject } from '@/composables/useCurrentSubject'
 import { useProgress } from '@/composables/useProgress'
@@ -9,6 +11,11 @@ import { daysUntil } from '@/utils/array'
 const { subject: maybeSubject } = useCurrentSubject()
 const subject = computed(() => maybeSubject.value!)
 const progress = useProgress()
+const router = useRouter()
+
+function openPractice(partIds?: string[]) {
+  router.push({ name: 'practice', params: { subjectId: subject.value.id }, query: partIds ? {} : { start: 'final' } })
+}
 
 const mastery = computed(() => progress.subjectMastery(subject.value))
 const lastTopic = computed(() => progress.lastVisited(subject.value))
@@ -90,6 +97,13 @@ function resetProgress() {
     </section>
 
     <template v-if="subject.hasContent">
+      <ExamFormatCard v-if="subject.exam" :subject="subject" compact class="exam-card" @start="openPractice">
+        <template #actions>
+          <BaseButton variant="primary" icon="play" @click="openPractice()">Simulate the final</BaseButton>
+          <BaseButton variant="secondary" icon="target" :to="{ name: 'practice', params: { subjectId: subject.id } }">Practice by part</BaseButton>
+        </template>
+      </ExamFormatCard>
+
       <!-- Stats -->
       <BaseCard class="stats">
         <BaseStat icon="check-circle" :value="`${stats.completed}/${subject.topics.length}`" label="Lectures read" />
@@ -209,6 +223,9 @@ function resetProgress() {
   font-size: var(--text-lg);
   color: var(--accent-strong);
 }
+.exam-card {
+  margin-bottom: var(--space-6);
+}
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -253,7 +270,7 @@ function resetProgress() {
 }
 .topics {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: var(--space-4);
 }
 @media (max-width: 1100px) {
@@ -266,13 +283,65 @@ function resetProgress() {
   }
 }
 @media (max-width: 560px) {
-  .actions,
-  .stats {
-    grid-template-columns: 1fr;
+  .hero {
+    gap: var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+  .hero__meta {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .hero__actions {
+    flex-direction: column;
+  }
+  .hero__actions > * {
+    width: 100%;
+    white-space: normal;
+    height: auto;
+    min-height: 46px;
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
   }
   .readiness {
-    flex-direction: column;
-    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .readiness :deep(.ring) {
+    width: 84px !important;
+    height: 84px !important;
+  }
+  .readiness :deep(.ring svg) {
+    width: 84px;
+    height: 84px;
+  }
+  .readiness__value strong {
+    font-size: var(--text-xl);
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4) var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .stats :deep(.stat__icon) {
+    width: 34px;
+    height: 34px;
+  }
+  .stats :deep(.stat__value) {
+    font-size: var(--text-lg);
+  }
+  .actions {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+  .action {
+    gap: var(--space-2);
+  }
+  .action p {
+    display: none;
+  }
+  .action__icon {
+    width: 36px;
+    height: 36px;
   }
 }
 </style>

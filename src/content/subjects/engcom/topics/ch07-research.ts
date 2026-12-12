@@ -607,6 +607,566 @@ export default {
       answer: 1,
       explanation: 'Personal experience adds credibility, authenticity and interest, but knowledge may be limited, sources biased, and experiences atypical, so it must be expanded by research.',
       difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t1',
+      type: 'tf',
+      question: 'Responsible knowledge is the most comprehensive understanding of your topic that you can develop in the time available for preparation.',
+      answer: true,
+      explanation: 'This is the textbook definition. It includes the main issues, what respected authorities say, the latest developments and related local applications.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t2',
+      type: 'tf',
+      question: 'Information literacy is the confusion that occurs when too much information comes at you too fast.',
+      answer: false,
+      explanation: 'That describes "data smog." Information literacy is the set of skills you need to locate information efficiently and to evaluate what you learn.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t3',
+      type: 'tf',
+      question: 'Having responsible knowledge may enhance your ethos in terms of both competence and character.',
+      answer: true,
+      explanation: 'The text says responsible knowledge earns you the right to speak and may enhance your ethos in terms of both competence and character.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t4',
+      type: 'tf',
+      question: 'The three-step strategic research plan begins with retrieving material from the library and the Internet and ends with assessing your personal knowledge and experience.',
+      answer: false,
+      explanation: 'The order is: 1) assess your personal knowledge and experience to determine what you need, 2) retrieve material from library, Internet and interviews, 3) take careful notes.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t5',
+      type: 'tf',
+      question: 'Personal knowledge and experience add credibility, authenticity, and interest to a speech.',
+      answer: true,
+      explanation: 'Personal stories suggest unique insights and make it easier for the audience to identify with you and your topic.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t6',
+      type: 'tf',
+      question: 'According to the text, personal experience is usually sufficient to provide the information, facts and figures, and testimony you need for a speech.',
+      answer: false,
+      explanation: 'Personal experience is SELDOM sufficient: your knowledge may be limited, your sources biased, and your experiences atypical. Use it as a starting point and expand it through research.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t7',
+      type: 'tf',
+      question: 'A personal knowledge summary sheet should list only the facts about your topic that you are certain are correct.',
+      answer: false,
+      explanation: 'The sheet lists what you know (or THINK you know), where or how you learned it, and what additional information you need to find, plus personal examples you might use.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t8',
+      type: 'tf',
+      question: 'Library research can extend, correct, and enrich your experience by acquainting you with the experience and knowledge of others.',
+      answer: true,
+      explanation: 'Although library knowledge may lack the immediacy of personal experience, it gives you a broad perspective and a sound basis for speaking responsibly.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t9',
+      type: 'tf',
+      question: 'The textbook describes the online catalog as the most valuable resource in the library.',
+      answer: false,
+      explanation: 'The reference or research librarian is called the most valuable resource, because this person can steer you to the most helpful materials.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t10',
+      type: 'tf',
+      question: 'ERIC and Humanities Abstracts are examples of general periodical databases.',
+      answer: false,
+      explanation: 'They are special area databases. General periodical databases include FirstSearch, LexisNexis Academic, Reader\'s Guide Full Text and ProQuest.',
+      difficulty: 'hard'
+    },
+    {
+      id: 'ch07-research-t11',
+      type: 'tf',
+      question: 'The reference area of the library contains encyclopedias, yearbooks, dictionaries, almanacs, atlases, and print indexes to periodicals.',
+      answer: true,
+      explanation: 'This is exactly how the text describes the reference area.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t12',
+      type: 'tf',
+      question: 'Clippings and other materials that help you adapt your topic to local needs and interests are maintained in the nonprint media archives.',
+      answer: false,
+      explanation: 'They are kept in the special collections area. Nonprint media archives hold films, videos, CDs, recordings and microfilms.',
+      difficulty: 'hard'
+    },
+    {
+      id: 'ch07-research-t13',
+      type: 'tf',
+      question: 'The Internet is an excellent source of breaking news, contemporary speech texts, and other time-sensitive material.',
+      answer: true,
+      explanation: 'The text also notes it is a helpful source of local news and is available 24/7.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t14',
+      type: 'tf',
+      question: 'In a general search engine, searches are conducted by human editors who screen the results for quality.',
+      answer: false,
+      explanation: 'General search engine searches are conducted by computer robots, and the results are NOT screened for quality. It is subject directories that are compiled by humans.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t15',
+      type: 'tf',
+      question: 'A subject directory engages several general search engines at the same time, so it expands the scope of your research.',
+      answer: false,
+      explanation: 'That describes a metasearch engine. A subject directory is a human-compiled, organized list of links to Web sites on specific topics.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t16',
+      type: 'tf',
+      question: 'The invisible web contains much high-quality information from reputable sources, such as scholarly periodicals, that is not included in searches by general and metasearch engines.',
+      answer: true,
+      explanation: 'Gateways such as Google Scholar, Direct Search and Complete Planet give access to these databases.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t17',
+      type: 'tf',
+      question: 'In a Boolean search, using OR (or a slash mark) narrows and focuses your search.',
+      answer: false,
+      explanation: 'OR or a slash BROADENS the search (mammogram/ultrasound). AND or a plus sign focuses it; NOT or a minus sign restricts it.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t18',
+      type: 'tf',
+      question: 'Enclosing a phrase in quotation marks makes an Internet search more specific and usually returns far fewer hits.',
+      answer: true,
+      explanation: 'In the text\'s example, Baltimore Preparatory School gave 2,765 hits, while "Baltimore Preparatory School" in quotation marks gave 275.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t19',
+      type: 'tf',
+      question: 'When you cut and paste Internet material into your notes, recording the URL is enough to guarantee that you will not commit plagiarism.',
+      answer: false,
+      explanation: 'You must specify the source AND indicate that a passage is a direct quotation; otherwise you may inadvertently plagiarize. The text suggests highlighting direct quotes (e.g., in yellow).',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t20',
+      type: 'tf',
+      question: 'Research material should meet the basic criteria of critical thinking: it must be relevant, representative, recent, and reliable.',
+      answer: true,
+      explanation: 'These four tests (from Chapter 4) apply to all research material.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t21',
+      type: 'tf',
+      question: 'Representative material is material that contains the latest knowledge on a topic.',
+      answer: false,
+      explanation: 'That is RECENT material. Representative material depicts a situation as it typically exists.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t22',
+      type: 'tf',
+      question: 'When evaluating library material, you must consider the credibility of your sources in terms of the ethos of both the author and the publication.',
+      answer: true,
+      explanation: 'The two problems to watch for in library material are the credibility (ethos) of author and publication, and the timeliness of the information.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t23',
+      type: 'tf',
+      question: 'Professional journals are generally more credible than popular periodicals such as magazines and newspapers.',
+      answer: true,
+      explanation: 'The text also notes that mainline newspapers are seen as more credible than tabloids, and that some periodicals reflect political biases.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t24',
+      type: 'tf',
+      question: 'The less sensitive or controversial your topic, the more important the credibility of your sources.',
+      answer: false,
+      explanation: 'It is the reverse: the MORE sensitive or controversial the topic, the more important source credibility becomes.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t25',
+      type: 'tf',
+      question: 'The purpose of an advocacy Web site is to change attitudes or behaviors, and the URL of a nonprofit advocacy site often ends with .org.',
+      answer: true,
+      explanation: 'Examples include the Sierra Club, the NRA, the Children\'s Defense Fund and PETA.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t26',
+      type: 'tf',
+      question: 'Because they promote an agenda, nonprofit advocacy Web sites never contain credible information.',
+      answer: false,
+      explanation: 'Most nonprofit advocacy sites contain credible information, but they typically present only one side of an issue, so evaluate them carefully and find a site representing the other side.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t27',
+      type: 'tf',
+      question: 'Personal Web sites are subject to the same editorial controls as information Web sites.',
+      answer: false,
+      explanation: 'There are absolutely no controls over what can be published on personal home pages, so be very careful evaluating and using material from them.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t28',
+      type: 'tf',
+      question: 'The five criteria for evaluating Internet research (authority, accuracy, objectivity, currency, coverage) were suggested by Janet Alexander and Marsha Ann Tate of Widener University.',
+      answer: true,
+      explanation: 'They are information specialists at the Wolfgram Library of Widener University.',
+      difficulty: 'hard'
+    },
+    {
+      id: 'ch07-research-t29',
+      type: 'tf',
+      question: 'The text recommends Wikipedia as a major, well-established source of basic information because many people contribute to and edit its entries.',
+      answer: false,
+      explanation: 'The text recommends sources such as the Encyclopedia Britannica or Columbia Encyclopedia and warns to be very careful with Wikipedia, since almost anyone can edit it and it lacks formal peer review.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t30',
+      type: 'tf',
+      question: 'Under the criterion of objectivity, the biased Web sites you must be most wary of are those that try to hide their objectives, for example by having no "About Us" or "Mission Statement" link.',
+      answer: true,
+      explanation: 'Many advocacy and commercial sites are upfront about their aims; the ones that hide them are the most dangerous.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t31',
+      type: 'tf',
+      question: 'Currency is the criterion that concerns the breadth and depth of the information provided on a topic.',
+      answer: false,
+      explanation: 'Breadth and depth is COVERAGE. Currency concerns whether information is up to date (the date of posting or revising the material).',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t32',
+      type: 'tf',
+      question: 'When developing an overview of your topic, you should identify at least two key-terms you can use to access in-depth information.',
+      answer: false,
+      explanation: 'The text says to identify at least FOUR key-terms.',
+      difficulty: 'hard'
+    },
+    {
+      id: 'ch07-research-t33',
+      type: 'tf',
+      question: 'One of the best library sources for current information is Facts on File, a weekly publication that reports on current events by topics.',
+      answer: true,
+      explanation: 'The text names the Internet as the best source of timely information overall, and Facts on File plus recent newsmagazines and newspapers in the library.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t34',
+      type: 'tf',
+      question: 'A library\'s vertical file is an index of scholarly journals used mainly to build a bibliography.',
+      answer: false,
+      explanation: 'The vertical file contains newspaper clippings, pamphlets and other materials about important local people and issues; it is used for local applications and may suggest people to interview.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t35',
+      type: 'tf',
+      question: 'Most of the facts and figures, testimony, examples, and ideas for narratives in a speech will come from in-depth sources such as periodicals and books.',
+      answer: true,
+      explanation: 'This is the "acquire in-depth knowledge" step; use sources representing different perspectives.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t36',
+      type: 'tf',
+      question: 'If you simply summarize an article and present it as though it were your own, you are committing plagiarism.',
+      answer: true,
+      explanation: 'Articles provide ideas, information and examples, not a speech. Introduce authors of quotations, identify sources of information and credit originators of important ideas.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t37',
+      type: 'tf',
+      question: 'The best way to initiate contact with an interview prospect is to write a letter explaining why you would like to interview him or her.',
+      answer: true,
+      explanation: 'The letter helps the expert evaluate your motives, builds your credibility and sets the agenda; follow it up with a telephone call to schedule the interview.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t38',
+      type: 'tf',
+      question: 'Controversial questions should be asked at the beginning of an interview, before the expert becomes tired.',
+      answer: false,
+      explanation: 'Save controversial questions for late in the interview, after you have established rapport, and ask them tactfully.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t39',
+      type: 'tf',
+      question: 'A mirror question asks the person being interviewed to elaborate on a response, as in "Could you tell me more about the part played by auto emissions?"',
+      answer: false,
+      explanation: 'That is a PROBE. A mirror question repeats (reflects) part of a previous response to encourage further discussion.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t40',
+      type: 'tf',
+      question: 'Smiles, nods, and comments such as "I see" are examples of reinforcers.',
+      answer: true,
+      explanation: 'A reinforcer is a comment or action that encourages further communication from the person being interviewed.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-t41',
+      type: 'tf',
+      question: 'Although face-to-face interviews are generally preferable, telephone or e-mail interviews can be used to verify information, acquire a brief quotation, or discover a person\'s opinion.',
+      answer: true,
+      explanation: 'This is one of the strategies the text suggests for minimizing interview problems.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t42',
+      type: 'tf',
+      question: 'You should avoid summarizing at the end of an interview, because it may make the expert feel that his or her answers are being questioned.',
+      answer: false,
+      explanation: 'As the interview closes you SHOULD summarize the main points; the summary lets you verify what you heard and reassures the expert you will use the information fairly and accurately.',
+      difficulty: 'hard'
+    },
+    {
+      id: 'ch07-research-t43',
+      type: 'tf',
+      question: 'A source card should contain only one fact, statistic, example, or quotation, labeled with an abbreviated identification of the source.',
+      answer: false,
+      explanation: 'That describes an INFORMATION card. A source card holds standard bibliographical information (author, title, place and date of publication, page references), optionally with a summary, author credentials and your reactions.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t44',
+      type: 'tf',
+      question: 'Preparing research cards can help you avoid cut-and-paste plagiarism, and 4 x 6 index cards often work best because they provide adequate space.',
+      answer: true,
+      explanation: 'The text recommends preparing both source and information cards for each article or book you might use.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-t45',
+      type: 'tf',
+      question: 'For each computer-based source, you should record the sponsor of the site and the date you accessed the source, in addition to the author and title.',
+      answer: true,
+      explanation: 'Also record the dates the document was posted/revised, the URL, and volume, issue number and date for online journals.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f1',
+      type: 'fill',
+      question: 'Knowledge of the main issues, what authorities say, the latest developments and local applications of a topic is called ____.',
+      answer: ['responsible knowledge'],
+      explanation: 'Responsible knowledge is the most comprehensive understanding of a topic you can develop in the time available; it earns you the right to speak.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f2',
+      type: 'fill',
+      question: 'The skills one needs to locate information efficiently and to evaluate what one learns are called ____.',
+      answer: ['information literacy', 'information literate'],
+      explanation: 'Information literacy helps you break through the "data smog" of too much information.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f3',
+      type: 'fill',
+      question: 'The confusion that occurs when too much information comes at you too fast is called ____.',
+      answer: ['data smog', 'data fog'],
+      explanation: 'Information literacy helps you break through data smog.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f4',
+      type: 'fill',
+      question: 'A worksheet listing what you know (or think you know) about a topic, where or how you learned it, and what you still need to find out is a ____.',
+      answer: ['personal knowledge summary sheet', 'personal knowledge summary', 'knowledge summary sheet', 'summary sheet'],
+      explanation: 'The personal knowledge summary sheet (Figure 7.1) directs your research and records personal examples you might use.',
+      difficulty: 'hard'
+    },
+    {
+      id: 'ch07-research-f5',
+      type: 'fill',
+      question: 'According to the text, the most valuable resource in the library is the ____, who can steer you to the most helpful materials.',
+      answer: ['reference librarian', 'research librarian', 'reference or research librarian', 'librarian'],
+      explanation: 'The reference or research librarian is named as the library\'s most valuable resource.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f6',
+      type: 'fill',
+      question: 'An Internet search tool that lets you enter a key-word and uses computer robots to find related Web sites, without screening the results for quality, is a ____.',
+      answer: ['general search engine', 'general search engines'],
+      explanation: 'Examples: Google, Yahoo!, Alltheweb. Results often begin with paid "sponsored" links.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f7',
+      type: 'fill',
+      question: 'A search engine that combines the results from several general search engines at the same time is a ____.',
+      answer: ['metasearch engine', 'meta-search engine', 'metasearch engines', 'metasearch'],
+      explanation: 'Examples: Clusty, Ixquick, Dogpile. Some cluster their results into subareas of the topic.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f8',
+      type: 'fill',
+      question: 'An organized list of links to Web sites on specific topics, compiled by humans with handpicked and well-annotated entries, is a ____.',
+      answer: ['subject directory', 'subject directories'],
+      explanation: 'Examples: Infomine, Librarians\' Index to the Internet, About.com.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f9',
+      type: 'fill',
+      question: 'High-quality databases, such as scholarly periodicals, that are generally not included in the searches of general or metasearch engines make up the ____.',
+      answer: ['invisible web', 'deep web'],
+      explanation: 'Gateways to the invisible (deep) web include Google Scholar, Direct Search and Complete Planet.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f10',
+      type: 'fill',
+      question: 'Using AND, OR, NOT, NEAR and quotation marks to limit or expand your research on the Internet is called a ____.',
+      answer: ['Boolean search', 'Boolean searching', 'Boolean'],
+      explanation: 'A Boolean search uses these operators to focus, broaden or restrict an Internet search.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f11',
+      type: 'fill',
+      question: 'A Web site whose major purpose is to change attitudes or behaviors is a(n) ____.',
+      answer: ['advocacy Web site', 'advocacy website', 'advocacy site', 'advocacy'],
+      explanation: 'Advocacy sites ask for contributions, try to influence voting or promote a cause; nonprofit ones often end in .org.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f12',
+      type: 'fill',
+      question: 'A Web site designed to provide factual information on a subject, such as the Mayo Clinic or MEDLINEplus site, is a(n) ____.',
+      answer: ['information Web site', 'information website', 'information site', 'informational website', 'information'],
+      explanation: 'Information Web sites may end in .edu, .gov or even .com.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f13',
+      type: 'fill',
+      question: 'A Web site designed and maintained by an individual, containing whatever that person wishes to place on it, is a(n) ____.',
+      answer: ['personal Web site', 'personal website', 'personal site', 'personal home page', 'personal'],
+      explanation: 'There are absolutely no controls over what is published on personal Web sites.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f14',
+      type: 'fill',
+      question: 'The criterion for evaluating Internet research that examines the credentials of the author and the sponsor of the information is ____.',
+      answer: ['authority'],
+      explanation: 'Authority: if no one takes credit for what is on a site, do not trust it.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f15',
+      type: 'fill',
+      question: 'The criterion for evaluating the correctness of information by checking it against other information is ____.',
+      answer: ['accuracy'],
+      explanation: 'Accurate material should be verifiable through other sources; spelling and grammar errors raise accuracy concerns.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f16',
+      type: 'fill',
+      question: 'The criterion for evaluating whether or not a source is free from bias or personal feelings is ____.',
+      answer: ['objectivity'],
+      explanation: 'Advocacy and many commercial sites contain elements of bias; those that hide their aims are most dangerous.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f17',
+      type: 'fill',
+      question: 'The criterion for evaluating whether or not the information on a Web site is up-to-date is ____.',
+      answer: ['currency'],
+      explanation: 'Currency relates to the date of posting or revising material; it matters most for time-sensitive topics.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f18',
+      type: 'fill',
+      question: 'The criterion for evaluating the breadth and depth of information on a topic is ____.',
+      answer: ['coverage'],
+      explanation: 'Coverage: assume any single source offers only a partial view and check other sites.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f19',
+      type: 'fill',
+      question: 'An interview question that asks the person being interviewed to elaborate on a response, such as "Could you tell me more about...?", is a ____.',
+      answer: ['probe', 'probes', 'probing question'],
+      explanation: 'Probes are one of four follow-up techniques, with mirror questions, verifiers and reinforcers.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f20',
+      type: 'fill',
+      question: 'An interview question that repeats part of a previous response to encourage further discussion is a ____.',
+      answer: ['mirror question', 'mirror questions', 'mirror'],
+      explanation: 'Example: "You felt you were moving toward a leadership role?"',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f21',
+      type: 'fill',
+      question: 'A statement by an interviewer confirming the meaning of what has just been said, such as "If I understand you correctly, you\'re saying...", is a ____.',
+      answer: ['verifier', 'verifiers'],
+      explanation: 'A verifier confirms meaning; a probe asks for elaboration.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f22',
+      type: 'fill',
+      question: 'A comment or action, such as a smile, a nod or saying "I see," that encourages further communication from someone being interviewed is a ____.',
+      answer: ['reinforcer', 'reinforcers'],
+      explanation: 'Reinforcers keep the interview moving.',
+      difficulty: 'easy'
+    },
+    {
+      id: 'ch07-research-f23',
+      type: 'fill',
+      question: 'A research record of the author, title, place and date of publication, and page references for each research source is a ____.',
+      answer: ['source card', 'source cards'],
+      explanation: 'Source cards hold bibliographical information; information cards hold one fact or quotation each.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f24',
+      type: 'fill',
+      question: 'A research note that records a single fact, figure, example or quotation from an article or book, headed with an abbreviated source identification, is a(n) ____.',
+      answer: ['information card', 'information cards'],
+      explanation: 'Include only one idea on each information card to make sorting easier.',
+      difficulty: 'medium'
+    },
+    {
+      id: 'ch07-research-f25',
+      type: 'fill',
+      question: 'Many libraries maintain a ____ containing newspaper clippings, pamphlets and other materials about important local people and issues.',
+      answer: ['vertical file'],
+      explanation: 'The vertical file helps you include local applications and may suggest people to interview.',
+      difficulty: 'hard'
     }
   ]
 } satisfies Topic

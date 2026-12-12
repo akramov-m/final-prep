@@ -84,4 +84,12 @@ const tag = computed(() => (props.to ? RouterLink : 'div'))
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
+@media (max-width: 560px) {
+  .card--p-lg {
+    padding: var(--space-5);
+  }
+  .card--p-md {
+    padding: var(--space-4);
+  }
+}
 </style>

@@ -20,6 +20,11 @@ for (const s of subjects) {
       questionIds.add(q.id)
       if (q.type === 'mcq' && !(q.answer >= 0 && q.answer < q.options.length)) issues.push(`answer out of range in ${q.id}`)
       if (q.type === 'tf' && typeof q.answer !== 'boolean') issues.push(`non-boolean answer in ${q.id}`)
+      if (q.type === 'fill') {
+        const blanks = (q.question.match(/_{3,}/g) || []).length
+        if (blanks !== 1) issues.push(`${q.id}: expected exactly one ____ blank, found ${blanks}`)
+        if (!Array.isArray(q.answer) || !q.answer.length || q.answer.some((a) => !String(a).trim())) issues.push(`${q.id}: empty answer list`)
+      }
     }
     const terms = new Set()
     for (const k of t.keyTerms) {
@@ -30,6 +35,15 @@ for (const s of subjects) {
     const stats = `${t.sections.length} sections · ${t.keyTerms.length} terms · ${t.frameworks.length} models · ${t.quiz.length} questions`
     console.log(`  ${issues.length ? '✗' : '✓'} ${t.order} ${t.title} — ${stats}`)
     issues.forEach((i) => console.log(`      ${i}`))
+  }
+
+  if (s.exam) {
+    for (const part of s.exam.parts) {
+      const bank = s.topics.filter((t) => part.topicIds.includes(t.id)).flatMap((t) => t.quiz.filter((q) => q.type === part.type)).length
+      const missing = part.topicIds.filter((id) => !s.topics.some((t) => t.id === id))
+      console.log(`  ${bank >= part.count ? '✓' : '✗'} exam ${part.title}: ${bank} questions in bank (needs ${part.count})${missing.length ? ` · topics not written yet: ${missing.join(', ')}` : ''}`)
+      if (bank < part.count) problems++
+    }
   }
 
   const unlinked = s.slides.filter((x) => !x.topicId).map((x) => x.name)
