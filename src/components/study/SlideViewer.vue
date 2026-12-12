@@ -2,6 +2,7 @@
 import { BaseButton, BaseEmptyState, BaseIcon } from '@/components/base'
 import type { SlideFile } from '@/types/subject'
 import { formatBytes } from '@/utils/array'
+import DocxView from './DocxView.vue'
 
 withDefaults(defineProps<{ slide?: SlideFile; height?: string }>(), { height: '78vh' })
 </script>
@@ -29,6 +30,7 @@ withDefaults(defineProps<{ slide?: SlideFile; height?: string }>(), { height: '7
     <div v-else-if="slide.kind === 'image'" class="viewer__image">
       <img :src="slide.url" :alt="slide.label" />
     </div>
+    <DocxView v-else-if="slide.ext === 'docx'" :url="slide.url" :height="height" />
     <BaseEmptyState v-else icon="file" title="Preview not available" description="This file type can't be previewed in the browser.">
       <BaseButton variant="primary" icon="download" :href="slide.url">Download file</BaseButton>
     </BaseEmptyState>

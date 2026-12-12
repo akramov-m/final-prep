@@ -34,9 +34,10 @@ function slideKind(ext: string): SlideKind {
   return 'document'
 }
 
+/** "7.0 Researching Your Topic" → { 7, "Researching Your Topic" }; "Theme 8" → { 8, "Theme 8" }. */
 function parseSlideName(name: string): { label: string; number?: string } {
   const base = name.replace(/\.[^.]+$/, '')
-  const match = /^\s*(\d+(?:\.\d+)?)\s*[-.)_]?\s*(.*)$/.exec(base)
+  const match = /^\s*(?:(?:theme|lecture|chapter|week|topic|lesson)\s*)?(\d+(?:\.\d+)?)\s*[-.)_:]?\s*(.*)$/i.exec(base)
   if (!match) return { label: base }
   const num = match[1]!.replace(/\.0$/, '')
   return { number: num, label: match[2] || base }
@@ -74,17 +75,24 @@ function buildSubjects(): Subject[] {
       const meta = metaById.get(id)
       const folder = folderById.get(id)
       const topics = [...(topicsBySubject.get(id) ?? [])].sort((a, b) => a.order - b.order)
-      const topicByFile = new Map(topics.filter((t) => t.slideFile).map((t) => [t.slideFile!, t.id]))
+      const topicByFile = new Map(topics.filter((t) => t.slideFile).map((t) => [t.slideFile!, t]))
 
-      const slides: SlideFile[] = (folder?.files ?? []).map((file) => ({
-        ...parseSlideName(file.name),
-        name: file.name,
-        url: publicUrl(file.path),
-        ext: file.ext,
-        kind: slideKind(file.ext),
-        size: file.size,
-        topicId: topicByFile.get(file.name),
-      }))
+      const slides: SlideFile[] = (folder?.files ?? []).map((file) => {
+        const parsed = parseSlideName(file.name)
+        const topic = topicByFile.get(file.name)
+        // A bare file name like "Theme 8" says nothing: show the lecture title instead.
+        const isBare = parsed.label === file.name.replace(/\.[^.]+$/, '')
+        return {
+          ...parsed,
+          label: isBare && topic ? topic.title : parsed.label,
+          name: file.name,
+          url: publicUrl(file.path),
+          ext: file.ext,
+          kind: slideKind(file.ext),
+          size: file.size,
+          topicId: topic?.id,
+        }
+      })
 
       return {
         id,
