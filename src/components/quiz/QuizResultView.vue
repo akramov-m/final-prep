@@ -63,7 +63,10 @@ const reviewed = computed(() =>
           <span class="part-score__pts">{{ p.points }} / {{ p.maxPoints }} pts</span>
         </div>
         <BaseProgress :value="p.correct" :max="p.total" tone="auto" size="sm" />
-        <div class="part-score__meta">{{ p.correct }} of {{ p.total }} correct · {{ Math.round((p.correct / p.total) * 100) }}%</div>
+        <div class="part-score__meta">
+          {{ p.correct }} of {{ p.total }} correct · {{ Math.round((p.correct / p.total) * 100) }}%
+          <template v-if="p.part.penalty"> · {{ p.wrong }} wrong × −{{ p.part.penalty }} pt · {{ p.total - p.correct - p.wrong }} skipped</template>
+        </div>
       </BaseCard>
     </div>
 

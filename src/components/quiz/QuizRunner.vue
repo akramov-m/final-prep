@@ -50,7 +50,9 @@ const liveCorrect = computed(() => props.items.filter((it, i) => revealed.value[
 
 function answer(value: Answer) {
   if (revealed.value[current.value]) return
-  answers.value[current.value] = value
+  // Exam mode: choosing the selected option again clears it (skip a question that has a penalty).
+  const same = props.mode === 'exam' && item.value.question.type !== 'fill' && answers.value[current.value] === value
+  answers.value[current.value] = same ? undefined : value
   if (props.mode === 'practice' && isAnswered(value)) revealed.value[current.value] = true
 }
 

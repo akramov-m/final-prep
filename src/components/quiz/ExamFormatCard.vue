@@ -44,7 +44,10 @@ function num(order: number) {
       <div v-for="p in parts" :key="p.id" class="part">
         <div class="part__top">
           <h3>{{ p.title }}</h3>
-          <BaseBadge tone="accent" size="sm">{{ p.count }} × {{ p.points }} pt</BaseBadge>
+          <span class="part__badges">
+            <BaseBadge tone="accent" size="sm">{{ p.count }} × {{ p.points }} pt</BaseBadge>
+            <BaseBadge v-if="p.penalty" tone="danger" size="sm">−{{ p.penalty }} if wrong</BaseBadge>
+          </span>
         </div>
         <p class="part__desc">{{ p.description }}</p>
         <div v-if="!compact" class="part__lectures">
@@ -137,6 +140,11 @@ function num(order: number) {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+}
+.part__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
 }
 .part__top h3 {
   font-size: var(--text-md);

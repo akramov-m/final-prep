@@ -87,8 +87,15 @@ export interface ExamPart {
   count: number
   /** Points per question. */
   points: number
+  /** Points subtracted for each wrong answer (unanswered questions cost nothing). */
+  penalty?: number
   /** Topics the questions are drawn from. */
   topicIds: string[]
+  /**
+   * Fixed number of questions from specific topics (emphasis announced by the
+   * instructor). The rest of `count` is spread evenly over the other topics.
+   */
+  quota?: Record<string, number>
 }
 
 /** The professor's announced exam format. */
@@ -98,6 +105,8 @@ export interface ExamFormat {
   parts: ExamPart[]
   /** Time limit in minutes, if announced. */
   minutes?: number
+  /** Question ids that are out of scope for the exam (still used in practice). */
+  excludeQuestionIds?: string[]
 }
 
 export interface Topic {

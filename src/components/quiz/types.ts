@@ -6,6 +6,8 @@ export interface QuizPart {
   id: string
   title: string
   points: number
+  /** Points lost per wrong (answered) question. */
+  penalty?: number
 }
 
 /** A question together with where it came from. */
@@ -22,6 +24,8 @@ export type Answer = number | boolean | string
 export interface PartScore {
   part: QuizPart
   correct: number
+  /** Answered but wrong (penalised when the part has a penalty). */
+  wrong: number
   total: number
   points: number
   maxPoints: number
@@ -62,12 +66,15 @@ export function buildResult(items: QuizItem[], answers: (Answer | undefined)[], 
   const partMap = new Map<string, PartScore>()
   items.forEach((it, i) => {
     if (!it.part) return
-    const entry = partMap.get(it.part.id) ?? { part: it.part, correct: 0, total: 0, points: 0, maxPoints: 0 }
+    const entry = partMap.get(it.part.id) ?? { part: it.part, correct: 0, wrong: 0, total: 0, points: 0, maxPoints: 0 }
     entry.total++
     entry.maxPoints += it.part.points
     if (correctFlags[i]) {
       entry.correct++
       entry.points += it.part.points
+    } else if (isAnswered(answers[i])) {
+      entry.wrong++
+      entry.points -= it.part.penalty ?? 0
     }
     partMap.set(it.part.id, entry)
   })
